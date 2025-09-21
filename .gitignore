@@ -62,7 +62,7 @@ env/
 # C build artifacts
 *.o
 *.out
-datgen
+/legacy/datgen
 
 # Project specific
 *.csv
