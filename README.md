@@ -8,9 +8,9 @@
 
 > **An AI-amplified modernization of the classic DatGen (1997) synthetic data generator**
 
-This repository represents a collaborative effort between human expertise and AI assistance to modernize and enhance the original [DatGen](https://github.com/gmelli/DatGen) synthetic data generator, preserving its core capabilities while amplifying them for modern data science needs.
+This repository represents a collaborative effort between human expertise and AI assistance to modernize and enhance the original [DatGen](https://github.com/gmelli/DatGen) synthetic data generator.
 
-**Status:** an early Python port, first published in September 2025. Class labels are assigned at random. The C version's rule-based classification and its command line are not ported, and seeded output does not match the C program.
+**Status:** an early Python port, first published in September 2025. **Class labels are random:** each row's class is drawn without looking at its attributes, so there is nothing to learn. Do not use this data to train, test or compare classifiers. The C version's rule-based classification and its command line are not ported, and seeded output does not match the C program.
 
 **Related project:** [DatGen](https://github.com/gmelli/DatGen), the original C program.
 
@@ -59,6 +59,7 @@ pytest tests/
 from datgen import DatGenClassic
 
 # Generate categorical data (classic mode)
+# The class column is random: it does not depend on the attributes
 gen = DatGenClassic(n_samples=1000, n_features=5, n_classes=2)
 df = gen.generate()
 
@@ -93,7 +94,7 @@ Current test status: **26 of 27 tests pass and 1 is skipped** (Python 3.9 and 3.
 ## 🔗 Relationship to Original
 
 - **Original Repository**: [github.com/gmelli/DatGen](https://github.com/gmelli/DatGen)
-- **Relationship**: Complete modernization, not a fork
+- **Relationship**: Partial port, not a fork
 - **Compatibility**: Parameters follow the C version, but the output does not match it
 - **Philosophy**: Preserve heritage while amplifying capabilities
 
@@ -120,7 +121,7 @@ MIT License - Same as the original, because good ideas should remain free.
 
 - Original DatGen (1997) by Gabor Melli
 - Modernization achieved through AI-assisted development
-- Test-driven approach ensuring quality and compatibility
+- Test-driven approach
 
 ---
 

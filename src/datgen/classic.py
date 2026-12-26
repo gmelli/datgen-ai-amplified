@@ -1,6 +1,6 @@
 """
 DatGen Classic - Python port of the original C implementation
-This module provides backward compatibility with the 1997 C version
+A partial port: class labels are random, and the C version's rules are not ported
 """
 
 import numpy as np
@@ -10,7 +10,12 @@ import string
 
 
 class DatGenClassic:
-    """Direct port of C functionality for backward compatibility"""
+    """Partial port of the 1997 C generator.
+
+    The ``class`` column is random: each row's label is drawn without looking at
+    its attributes, so there is nothing to learn from it. The C version makes
+    classes by rules; those rules are not ported.
+    """
 
     def __init__(
         self,
@@ -34,7 +39,7 @@ class DatGenClassic:
         n_features : int
             Number of attributes/features (C: -A)
         n_classes : int
-            Number of classes (C: derived from -R)
+            Number of class labels, assigned at random (no rules)
         random_state : int, optional
             Seed for reproducibility (C: -p flag enables pseudo-random)
         noise_level : float
@@ -66,7 +71,7 @@ class DatGenClassic:
 
     def generate(self) -> pd.DataFrame:
         """
-        Generate synthetic dataset matching C version output
+        Generate a synthetic dataset (output does not match the C version's)
 
         Returns:
         --------
@@ -144,7 +149,7 @@ class DatGenClassic:
         return df
 
     def _generate_class_labels(self) -> List[str]:
-        """Generate class labels matching C version format"""
+        """Assign each row a class at random, independent of its attributes"""
         # C version uses 'c0', 'c1', etc.
         classes = [f'c{i}' for i in range(self.n_classes)]
 
@@ -154,7 +159,7 @@ class DatGenClassic:
         for i in range(self.n_samples):
             if self.random_state is not None:
                 # Deterministic assignment for reproducibility
-                # This is simplified - C version uses complex rules
+                # No rules: the C version derives the class from rules
                 class_idx = self.rng.randint(0, self.n_classes)
             else:
                 class_idx = self.rng.randint(0, self.n_classes)

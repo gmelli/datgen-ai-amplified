@@ -1,5 +1,7 @@
 # DatGen TDD Status Report
-*Updated: 2026-12-25*
+*Updated: 2026-12-26*
+
+> **Class labels are random** in the Python port. The C version's rules are not implemented, so the port does not match the C version's behavior, whatever the lines below say.
 
 ## Test Results Summary
 
@@ -59,7 +61,7 @@
 3. **Remaining Challenges**:
    - Noise is still applied one cell at a time, which is slow for large tables
    - C version's memory corruption issues need documentation
-   - Rule-based classification logic still simplified
+   - Rule-based classification is not implemented: class labels are random
 
 ## Next Steps for Full TDD Completion
 
