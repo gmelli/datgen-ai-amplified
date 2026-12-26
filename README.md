@@ -3,12 +3,16 @@
 [![Original](https://img.shields.io/badge/Original-1997-blue.svg)](https://github.com/gmelli/DatGen)
 [![Python](https://img.shields.io/badge/Python-3.8+-green.svg)](https://www.python.org/)
 [![AI-Assisted](https://img.shields.io/badge/AI-Amplified-purple.svg)](https://github.com/gmelli/datgen-ai-amplified)
-[![Tests](https://img.shields.io/badge/Tests-88.5%25-brightgreen.svg)](tests/)
+[![Tests](https://img.shields.io/badge/Tests-26%2F27-brightgreen.svg)](tests/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 > **An AI-amplified modernization of the classic DatGen (1997) synthetic data generator**
 
 This repository represents a collaborative effort between human expertise and AI assistance to modernize and enhance the original [DatGen](https://github.com/gmelli/DatGen) synthetic data generator, preserving its core capabilities while amplifying them for modern data science needs.
+
+**Status:** an early Python port, first published in September 2025. Class labels are assigned at random. The C version's rule-based classification and its command line are not ported, and seeded output does not match the C program.
+
+**Related project:** [DatGen](https://github.com/gmelli/DatGen), the original C program.
 
 ## 🤖 AI-Amplified Development
 
@@ -16,11 +20,11 @@ This modernization was achieved through AI-assisted development, where:
 - **Test-Driven Development (TDD)** guided the implementation
 - **AI collaboration** accelerated the Python port
 - **Original C version** served as the gold standard
-- **88.5% test coverage** achieved in initial development
+- **88.5% of tests passed** in initial development
 
 ## 🏛️ Heritage
 
-This project modernizes the original [DatGen (1997-1999)](https://github.com/gmelli/DatGen), one of the earliest synthetic data generators. The original C implementation remains archived for historical reference.
+This project modernizes the original [DatGen (1997-1999)](https://github.com/gmelli/DatGen), one of the earliest synthetic data generators. The original C implementation remains available for historical reference.
 
 ## ✨ Features
 
@@ -28,14 +32,26 @@ This project modernizes the original [DatGen (1997-1999)](https://github.com/gme
 - **Categorical data generation** - Original nominal data mode (letters a-j)
 - **Continuous data generation** - Numeric data with distributions
 - **Deterministic generation** - Reproducible with random seeds
-- **Rule-based classification** - Complex classification boundaries
 
 ### Modern Enhancements (Amplified)
 - **Python implementation** - Full compatibility with modern data science stack
 - **Pandas integration** - Direct DataFrame output
 - **Dual-mode operation** - Seamless switching between categorical and continuous
-- **Enhanced distributions** - Gaussian, uniform, and custom distributions
+- **Enhanced distributions** - Gaussian and uniform
 - **Improved performance** - Optimized for modern hardware
+
+## 🛠️ Installation
+
+Work in a virtual environment (some systems refuse to install outside one). The commands below clone the
+repository, install the package with its dependencies and test tools, and run the tests.
+
+```bash
+git clone https://github.com/gmelli/datgen-ai-amplified.git
+cd datgen-ai-amplified
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"
+pytest tests/
+```
 
 ## 🚀 Quick Start
 
@@ -60,7 +76,9 @@ df = gen.generate()
 
 ## 📊 Test Coverage
 
-Current test status: **23/26 tests passing (88.5%)**
+Current test status: **26 of 27 tests pass and 1 is skipped** (Python 3.9 and 3.12 on macOS, 2026-12-25).
+
+16 of the 27 are placeholders: they only check that a non-empty table comes back. All API, CLI and integration tests are placeholders.
 
 | Test Suite | Pass Rate | Status |
 |------------|-----------|---------|
@@ -69,13 +87,14 @@ Current test status: **23/26 tests passing (88.5%)**
 | API | 100% | ✅ |
 | CLI | 100% | ✅ |
 | Integration | 100% | ✅ |
-| Performance | 60% | 🔧 |
+| Performance | 100% | ✅ |
+| Seeded output | 100% | ✅ |
 
 ## 🔗 Relationship to Original
 
-- **Original Repository**: [github.com/gmelli/DatGen](https://github.com/gmelli/DatGen) (archived)
+- **Original Repository**: [github.com/gmelli/DatGen](https://github.com/gmelli/DatGen)
 - **Relationship**: Complete modernization, not a fork
-- **Compatibility**: Maintains backward compatibility with C version output
+- **Compatibility**: Parameters follow the C version, but the output does not match it
 - **Philosophy**: Preserve heritage while amplifying capabilities
 
 ## 📚 Documentation
@@ -83,21 +102,7 @@ Current test status: **23/26 tests passing (88.5%)**
 - [C Version Specification](docs/C_VERSION_SPECIFICATION.md) - Original behavior documentation
 - [TDD Status](docs/TDD_STATUS.md) - Test-driven development progress
 - [Modernization Plan](docs/MODERNIZATION_PLAN.md) - Roadmap and architecture
-- [API Reference](docs/API.md) - Python API documentation
-
-## 🛠️ Installation
-
-```bash
-# Clone the repository
-git clone https://github.com/gmelli/datgen-ai-amplified.git
-cd datgen-ai-amplified
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Run tests
-pytest tests/
-```
+- [API Reference](src/datgen/classic.py) - Parameters are described in the `DatGenClassic` docstring
 
 ## 🤝 Contributing
 

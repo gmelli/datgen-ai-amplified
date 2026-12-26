@@ -3,18 +3,20 @@
 
 ## Data Types Supported
 
+To run the commands on this page, first build the C program: `cd legacy`, then `make`.
+
 The C version supports multiple data types through the `-X` parameter:
 
 ### 1. **Nominal (N)** - Categorical Data
 - Default behavior when using `-A` parameter
 - Generates letters from 'a' to domain size (e.g., a-j for domain=10)
-- Example: `./datgen -O 10 -A 5 -d 10`
+- Example: `./datgen -O 10 -A 5 -d 10 -R 2`
 - Output: Letters like `a`, `b`, `c`, etc.
 
 ### 2. **Continuous (C)** - Numeric Data
 - Enabled via `-X` parameter with `C` flag
 - Generates floating-point numbers within specified range
-- Example: `./datgen -O 10 -X"-1/1,1,R,C"`
+- Example: `./datgen -O 10 -X"-1/1,1,R,C" -R 1`
 - Output: Numbers like `-0.106833`, `0.772857`, etc.
 
 ### 3. **Ordinal (O)** - Ordered Categorical
@@ -55,19 +57,19 @@ Where:
 
 #### Categorical Data (Default)
 ```bash
-./datgen -O 100 -A 5 -d 10 -p
+./datgen -O 100 -A 5 -d 10 -R 2 -p
 # Generates 100 samples with 5 categorical features (letters a-j)
 ```
 
 #### Continuous Data
 ```bash
-./datgen -O 100 -X"-1/1,1,R,C:-1/1,1,R,C:-1/1,1,R,C" -p
+./datgen -O 100 -X"-1/1,1,R,C:-1/1,1,R,C:-1/1,1,R,C" -R 1 -p
 # Generates 100 samples with 3 continuous features (range -1 to 1)
 ```
 
 #### Mixed Types
 ```bash
-./datgen -O 100 -X"10,1,R,N:0/1,1,R,C:-5/5,1,R,C" -p
+./datgen -O 100 -X"10,1,R,N:0/1,1,R,C:-5/5,1,R,C" -R 1 -p
 # Feature 1: Nominal (categorical)
 # Feature 2: Continuous [0,1]
 # Feature 3: Continuous [-5,5]

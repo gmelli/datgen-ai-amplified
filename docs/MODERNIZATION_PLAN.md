@@ -145,12 +145,14 @@ def test_modern_api():
     assert df.corr().mean() > 0.6
 ```
 
-## Migration Guide
+## Migration Guide (planned, not built)
+
+The Python command line and the new Python classes below do not exist yet. Only the C command runs, after `cd legacy` and `make`.
 
 ### For Existing Users
 ```bash
 # Old C way
-./datgen -n 1000 -m 10 -c 3 > data.csv
+./datgen -O 1000 -A 10 -R 3 -d 10 > data.csv
 
 # New Python CLI (compatible)
 python -m datgen classic -n 1000 -m 10 -c 3 > data.csv

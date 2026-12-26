@@ -87,15 +87,9 @@ class DatGenClassic:
         # Domain size determines the letters used (a-j for domain_size=10)
         letters = list(string.ascii_lowercase[:min(self.domain_size, 26)])
 
-        # Generate feature data
-        data = []
-        for _ in range(self.n_samples):
-            row = []
-            for _ in range(self.n_features):
-                # Random selection from domain
-                value = self.rng.choice(letters)
-                row.append(value)
-            data.append(row)
+        # Draw every cell in one call. This uses the random stream in the same
+        # order as one draw per cell, so seeded output stays the same.
+        data = self.rng.choice(letters, size=(self.n_samples, self.n_features))
 
         # Create DataFrame with feature columns
         columns = [f'attr{i+1}' for i in range(self.n_features)]
